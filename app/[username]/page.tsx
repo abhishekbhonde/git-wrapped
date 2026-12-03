@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SearchX } from "lucide-react";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import UsernameForm from "@/components/UsernameForm";
 import Wrapped from "@/components/Wrapped";
 import { recordWrap } from "@/lib/counter";
 import { siteUrl } from "@/lib/site";
@@ -27,13 +29,18 @@ export default async function Page({ params }: PageProps<"/[username]">) {
   }
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 text-center">
-      <div className="text-6xl">🫥</div>
-      <h1 className="text-3xl font-bold">Couldn&apos;t unwrap that one</h1>
-      <p className="max-w-md text-white/60">{result.error}</p>
-      <Link href="/" className="rounded-2xl bg-white px-6 py-3 font-bold text-black">
-        Try another username
-      </Link>
-    </main>
+    <>
+      <SiteHeader />
+      <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
+        <div className="bg-glow pointer-events-none absolute inset-0" />
+        <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-line-strong bg-surface">
+          <SearchX className="h-5 w-5 text-ink-muted" />
+        </div>
+        <h1 className="relative mt-6 text-3xl font-semibold tracking-tight text-ink">We couldn&apos;t load that profile</h1>
+        <p className="relative mt-3 max-w-md text-ink-muted">{result.error}</p>
+        <UsernameForm autoFocus className="relative mt-8" />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
